@@ -216,3 +216,13 @@ footer{border-top:1px solid var(--linha);padding:2.4rem 0;background:var(--fundo
 .camera-fixa.zoom video{transform:scale(2.6)}
 .visor-dica{left:42%;top:30%}
 .visor-anel{width:120px;height:84px;border-radius:14px}
+
+/* Visor quadrado igual ao da câmera + portfólio organizado em grade */
+.visor-anel{width:150px;height:104px;border-radius:6px;border:2px solid rgba(201,168,106,.95)}
+.visor-galeria{width:min(90vw,980px)}
+.visor-grade{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:6px;background:#0a0a0a}
+.visor-grade .visor-foto{position:relative;inset:auto;opacity:1;overflow:hidden;border-radius:8px}
+.visor-grade .visor-foto img{animation:none;transition:transform .8s ease}
+.visor-grade .visor-foto:hover img{transform:scale(1.07)}
+.visor-grade .visor-foto figcaption{bottom:10px;font-size:1rem}
+.visor-pontos{display:none}
