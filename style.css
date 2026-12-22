@@ -200,3 +200,13 @@ footer{border-top:1px solid var(--linha);padding:2.4rem 0;background:var(--fundo
 .visor-pontos span.ativo{background:var(--ouro)}
 
 .camera-fixa video{will-change:transform;transform:translateZ(0)}
+
+/* Portfólio dentro do visor (sem trocar de página) */
+.visor-galeria{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%) scale(.92);width:min(88vw,920px);aspect-ratio:3/2;max-height:78svh;border:1px solid rgba(201,168,106,.85);border-radius:18px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.75),inset 0 0 0 6px rgba(0,0,0,.55);transition:opacity .9s ease .45s,transform 1.2s cubic-bezier(.22,1,.36,1) .35s}
+.visor-galeria.aberta{transform:translate(-50%,-50%) scale(1)}
+.visor-galeria::before{content:"";position:absolute;inset:14px;border:1px solid rgba(245,234,210,.35);border-radius:10px;z-index:3;pointer-events:none}
+.visor-galeria::after{content:"● REC  portfólio";position:absolute;top:22px;left:26px;z-index:3;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:#f5ead2;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.visor-foto figcaption{bottom:5.5%}
+.visor-fechar{top:16px;right:16px;width:38px;height:38px;font-size:1.2rem;background:rgba(0,0,0,.45)}
+.visor-pontos{bottom:3%}
+.camera-fixa.zoom video{transform:scale(2.1)}
