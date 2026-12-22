@@ -210,3 +210,9 @@ footer{border-top:1px solid var(--linha);padding:2.4rem 0;background:var(--fundo
 .visor-fechar{top:16px;right:16px;width:38px;height:38px;font-size:1.2rem;background:rgba(0,0,0,.45)}
 .visor-pontos{bottom:3%}
 .camera-fixa.zoom video{transform:scale(2.1)}
+
+/* Zoom mirando no visor ocular (quadrado no topo da traseira) */
+.camera-fixa video{transform-origin:42% 30%}
+.camera-fixa.zoom video{transform:scale(2.6)}
+.visor-dica{left:42%;top:30%}
+.visor-anel{width:120px;height:84px;border-radius:14px}
