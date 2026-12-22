@@ -116,9 +116,17 @@
   }
 
   var mouseX = null;
-  window.addEventListener('mousemove', function (e) { mouseX = e.clientX / window.innerWidth; }, { passive: true });
-  window.addEventListener('touchmove', function (e) {
-    if (e.touches[0]) mouseX = e.touches[0].clientX / window.innerWidth;
+  function registraX(x) { mouseX = Math.max(0, Math.min(1, x / window.innerWidth)); }
+  window.addEventListener('pointermove', function (e) { registraX(e.clientX); }, { passive: true });
+  window.addEventListener('mousemove', function (e) { registraX(e.clientX); }, { passive: true });
+  window.addEventListener('touchstart', function (e) { if (e.touches[0]) registraX(e.touches[0].clientX); }, { passive: true });
+  window.addEventListener('touchmove', function (e) { if (e.touches[0]) registraX(e.touches[0].clientX); }, { passive: true });
+  // roda do mouse / trackpad na horizontal também gira
+  window.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      if (mouseX === null) mouseX = 1;
+      mouseX = Math.max(0, Math.min(1, mouseX - e.deltaX / 900));
+    }
   }, { passive: true });
   function laco() {
     var rectSecao = secao.getBoundingClientRect();
