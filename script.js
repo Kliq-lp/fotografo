@@ -132,6 +132,8 @@
       }
     }
     atualizaAtos(atual);
+    if (atual > 0.94 && window.__abreVisorAuto) window.__abreVisorAuto();
+    if (atual < 0.82 && window.__fechaVisorAuto) window.__fechaVisorAuto();
     requestAnimationFrame(laco);
   }
   requestAnimationFrame(laco);
@@ -159,7 +161,10 @@
       fotos[fotoAtual].classList.add('ativa');
       pontos[fotoAtual].classList.add('ativo');
     }
-    dica.addEventListener('click', function () {
+    var galeriaAberta = false;
+    function abreVisor() {
+      if (galeriaAberta) return;
+      galeriaAberta = true;
       fixa.classList.add('zoom');
       setTimeout(function () {
         flash.classList.remove('dispara');
@@ -171,8 +176,20 @@
       mostraFoto(0);
       clearInterval(timerFotos);
       timerFotos = setInterval(function () { mostraFoto(fotoAtual + 1); }, 3600);
-    });
+    }
+    dica.addEventListener('click', abreVisor);
+    // zoom automático quando a rolagem chega no fim da câmera
+    window.__abreVisorAuto = function () { abreVisor(); };
+    window.__fechaVisorAuto = function () {
+      if (!galeriaAberta) return;
+      galeriaAberta = false;
+      clearInterval(timerFotos);
+      galeria.classList.remove('aberta');
+      galeria.setAttribute('aria-hidden', 'true');
+      fixa.classList.remove('zoom');
+    };
     fechar.addEventListener('click', function () {
+      galeriaAberta = false;
       clearInterval(timerFotos);
       galeria.classList.remove('aberta');
       galeria.setAttribute('aria-hidden', 'true');
