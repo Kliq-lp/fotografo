@@ -80,7 +80,7 @@
   var pronto = false;
 
   // baixa o vídeo como blob para o seek funcionar em qualquer servidor
-  fetch('camera.mp4?v=3')
+  fetch('camera.mp4?v=4')
     .then(function (r) { return r.blob(); })
     .then(function (blob) {
       video.src = URL.createObjectURL(blob);
@@ -92,7 +92,7 @@
     })
     .catch(function () {
       // fallback: src direto
-      video.src = 'camera.mp4?v=3';
+      video.src = 'camera.mp4?v=4';
       video.addEventListener('loadedmetadata', function () {
         duracao = video.duration || 10;
         pronto = true;
@@ -124,7 +124,7 @@
     var rectSecao = secao.getBoundingClientRect();
     var secaoVisivel = rectSecao.top < window.innerHeight * 0.4 && rectSecao.bottom > window.innerHeight * 0.6;
     // mexer da direita para a esquerda gira a câmera; sem mouse, vale a rolagem
-    alvo = (secaoVisivel && mouseX !== null) ? (1 - mouseX) : progressoRolagem();
+    alvo = (mouseX !== null) ? (1 - mouseX) : 0;
     // suavização: aproxima do alvo aos poucos (movimento contínuo)
     atual += (alvo - atual) * 0.16;
     if (Math.abs(alvo - atual) < 0.0004) atual = alvo;

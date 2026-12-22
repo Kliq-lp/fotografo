@@ -226,3 +226,15 @@ footer{border-top:1px solid var(--linha);padding:2.4rem 0;background:var(--fundo
 .visor-grade .visor-foto:hover img{transform:scale(1.07)}
 .visor-grade .visor-foto figcaption{bottom:10px;font-size:1rem}
 .visor-pontos{display:none}
+
+/* Correções: sem scroll longo, câmera inteira visível (responsiva), quadrado no visor */
+.camera-secao{height:100svh}
+.camera-fixa video{object-fit:contain;background:#000}
+.visor-dica{left:44%;top:32%}
+@media (max-width:640px){
+  .visor-anel{width:96px;height:68px}
+  .visor-texto{font-size:.6rem;letter-spacing:.22em}
+  .visor-galeria{width:94vw;aspect-ratio:4/5;max-height:82svh}
+  .visor-grade{grid-template-columns:1fr 1fr}
+  .ato h2{font-size:2rem}
+}
